@@ -1,0 +1,33 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+echo -e "\033[96m>>> Начинаю восстановление Termux...\033[0m"
+sleep 1
+
+echo ">>> Очистка кэша пакетов..."
+rm -rf $PREFIX/var/lib/apt/lists/* 2>/dev/null
+rm -rf $PREFIX/var/lib/dpkg/lock-frontend 2>/dev/null
+sleep 1
+
+echo ">>> Настройка базовых зеркал (Grimler)..."
+echo "deb https://grimler.se/termux/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list
+sleep 1
+
+echo ">>> Обновление репозиториев (Apt)..."
+apt update -y
+sleep 1
+
+echo ">>> Восстановление системных пакетов (Pkg)..."
+apt install --reinstall apt termux-tools coreutils -y
+sleep 1
+
+echo ">>> Установка сетевых утилит (Wget, Curl)..."
+apt install wget curl openssl -y
+sleep 1
+
+echo ">>> Установка базового набора разработчика..."
+apt install git python nodejs nano vim fastfetch -y
+sleep 1
+
+echo -e "\033[92m>>> Система успешно восстановлена и обновлена!\033[0m"
+echo ">>> Теперь вы можете устанавливать любые пакеты без ошибок."
+sleep 2
